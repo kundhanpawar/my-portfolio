@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>S Kundhan Rao Pawar | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg:        #0B0F1A;
+    --surface:   #111827;
+    --card:      #1A2235;
+    --border:    #1E2D45;
+    --accent:    #38BDF8;
+    --accent2:   #818CF8;
+    --accent3:   #34D399;
+    --text:      #E2E8F0;
+    --muted:     #94A3B8;
+    --tag-bg:    #0F2236;
+    --font-h:    'Space Grotesk', sans-serif;
+    --font-m:    'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-h);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(11,15,26,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-family: var(--font-m);
+    color: var(--accent);
+    font-size: .9rem;
+    letter-spacing: .05em;
+  }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: .85rem; letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 2rem 60px;
+    max-width: 1100px; margin: 0 auto;
+    gap: 3rem;
+  }
+  .hero-text { flex: 1; }
+  .hero-eyebrow {
+    font-family: var(--font-m);
+    font-size: .78rem;
+    color: var(--accent);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .hero-name {
+    font-size: clamp(2.2rem, 6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -.02em;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-tagline {
+    margin-top: .8rem;
+    font-family: var(--font-m);
+    font-size: clamp(.9rem, 2vw, 1.05rem);
+    color: var(--muted);
+  }
+  .hero-intro {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    color: #CBD5E1;
+    max-width: 520px;
+    line-height: 1.75;
+  }
+  .hero-cta {
+    margin-top: 2rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: .65rem 1.5rem;
+    border-radius: 6px;
+    font-size: .88rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all .2s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0B0F1A;
+  }
+  .btn-primary:hover { background: #7DD3FC; }
+  .btn-outline {
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    background: transparent;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-photo {
+    flex-shrink: 0;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 40px rgba(56,189,248,.15);
+    position: relative;
+  }
+  .hero-photo-placeholder {
+    font-size: 5rem;
+    line-height: 1;
+    user-select: none;
+  }
+  .hero-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section {
+    padding: 80px 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .section-label {
+    font-family: var(--font-m);
+    font-size: .72rem;
+    color: var(--accent2);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  .section-title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 2.5rem;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, var(--accent), transparent);
+    margin-bottom: 3rem;
+    width: 60px;
+  }
+
+  /* ─── ABOUT ─── */
+  #about .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .info-card h3 {
+    font-size: .75rem;
+    font-family: var(--font-m);
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    margin-bottom: 1rem;
+  }
+  .info-row {
+    display: flex;
+    gap: .5rem;
+    margin-bottom: .6rem;
+    align-items: flex-start;
+    font-size: .9rem;
+  }
+  .info-row .label { color: var(--muted); min-width: 90px; }
+  .info-row .value { color: var(--text); font-weight: 500; }
+
+  .hobbies { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .5rem; }
+  .tag {
+    background: var(--tag-bg);
+    color: var(--accent);
+    border: 1px solid rgba(56,189,248,.25);
+    border-radius: 999px;
+    padding: .3rem .85rem;
+    font-size: .78rem;
+    font-family: var(--font-m);
+  }
+  .tag.green { color: var(--accent3); border-color: rgba(52,211,153,.25); background: #0D2420; }
+  .tag.purple { color: var(--accent2); border-color: rgba(129,140,248,.25); background: #141430; }
+
+  /* ─── SKILLS ─── */
+  #skills .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 1rem;
+  }
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    transition: border-color .2s, transform .2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-3px); }
+  .skill-icon { font-size: 2rem; margin-bottom: .6rem; }
+  .skill-name { font-size: .85rem; font-weight: 600; }
+  .skill-type { font-family: var(--font-m); font-size: .68rem; color: var(--muted); margin-top: .2rem; }
+
+  /* ─── EDUCATION ─── */
+  #education .edu-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent2);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    display: flex; gap: 2rem; align-items: flex-start;
+  }
+  .edu-icon { font-size: 2.5rem; flex-shrink: 0; }
+  .edu-details h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .3rem; }
+  .edu-details p { color: var(--muted); font-size: .9rem; }
+  .edu-badge {
+    display: inline-block;
+    background: rgba(129,140,248,.15);
+    color: var(--accent2);
+    border-radius: 999px;
+    padding: .25rem .85rem;
+    font-size: .75rem;
+    font-family: var(--font-m);
+    margin-top: .8rem;
+  }
+
+  /* ─── PROJECTS ─── */
+  #projects .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem;
+    transition: border-color .2s, transform .2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(to right, var(--accent), var(--accent2));
+  }
+  .project-card:hover { border-color: rgba(56,189,248,.4); transform: translateY(-4px); }
+  .project-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: .6rem; }
+  .project-card p { color: var(--muted); font-size: .88rem; line-height: 1.6; }
+  .project-tech { margin-top: 1rem; display: flex; gap: .4rem; flex-wrap: wrap; }
+
+  /* ─── ACHIEVEMENTS ─── */
+  #achievements .ach-list {
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .ach-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    display: flex; gap: 1.2rem; align-items: center;
+    transition: border-color .2s;
+  }
+  .ach-card:hover { border-color: var(--accent3); }
+  .ach-icon { font-size: 1.8rem; flex-shrink: 0; }
+  .ach-text h4 { font-size: .95rem; font-weight: 600; }
+  .ach-text p { color: var(--muted); font-size: .83rem; }
+
+  /* ─── CONTACT ─── */
+  #contact .contact-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  #contact .contact-box h3 {
+    font-size: 1.4rem; font-weight: 700; margin-bottom: .5rem;
+  }
+  #contact .contact-box p { color: var(--muted); margin-bottom: 2rem; }
+  .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .contact-link {
+    display: flex; align-items: center; gap: .5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .7rem 1.3rem;
+    text-decoration: none;
+    color: var(--text);
+    font-size: .88rem;
+    transition: all .2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link .icon { font-size: 1.1rem; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    padding: 1.8rem;
+    color: var(--muted);
+    font-size: .8rem;
+    font-family: var(--font-m);
+  }
+
+  /* ─── GRID LINES BG EFFECT ─── */
+  .hero::after {
+    content: '';
+    position: fixed; inset: 0; z-index: -1;
+    background-image:
+      linear-gradient(rgba(56,189,248,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .hero { flex-direction: column-reverse; text-align: center; padding-top: 90px; }
+    .hero-intro { margin: 1.5rem auto 0; }
+    .hero-cta { justify-content: center; }
+    #about .grid { grid-template-columns: 1fr; }
+    #education .edu-card { flex-direction: column; }
+    nav { padding: 0 1rem; }
+    .nav-links { gap: 1rem; }
+    #contact .contact-box { padding: 2rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">kundhan.dev</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">// Portfolio · 2025</p>
+    <h1 class="hero-name">S Kundhan<br/><span>Rao Pawar</span></h1>
+    <p class="hero-tagline">Computer Science Student · AI &amp; Data Science</p>
+    <p class="hero-intro">
+      Hello! I'm Kundhan from Bangalore — a B.Tech student passionate about
+      Artificial Intelligence, Data Science, and building things with code.
+      Currently in my 2nd semester at Reva University.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="your-photo.jpeg" alt="S Kundhan Rao Pawar"/>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">01 · Who I am</p>
+  <h2 class="section-title">About Me</h2>
+  <div class="divider"></div>
+  <div class="grid">
+    <div class="info-card">
+      <h3>📋 Personal Info</h3>
+      <div class="info-row"><span class="label">Name</span><span class="value">S Kundhan Rao Pawar</span></div>
+      <div class="info-row"><span class="label">Degree</span><span class="value">B.Tech — AI &amp; Data Science</span></div>
+      <div class="info-row"><span class="label">Semester</span><span class="value">2nd Semester</span></div>
+      <div class="info-row"><span class="label">Location</span><span class="value">Bangalore – 560064</span></div>
+      <div class="info-row"><span class="label">University</span><span class="value">Reva University</span></div>
+      <div class="info-row"><span class="label">PU College</span><span class="value">Nagarjuna PU College, Bangalore</span></div>
+    </div>
+    <div class="info-card">
+      <h3>🎮 Hobbies &amp; Interests</h3>
+      <p style="color:var(--muted); font-size:.88rem; margin-bottom:1rem;">
+        When I'm not studying or coding, you'll find me doing one of these:
+      </p>
+      <div class="hobbies">
+        <span class="tag">🎮 Gaming</span>
+        <span class="tag green">✏️ Drawing</span>
+        <span class="tag purple">💻 Coding</span>
+      </div>
+      <p style="color:var(--muted); font-size:.85rem; margin-top:1.5rem; line-height:1.7;">
+        I completed my PUC in Bangalore and went on to pursue my passion for
+        technology and intelligent systems at Reva University.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">02 · What I know</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="divider"></div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-type">Language</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-name">C</div>
+      <div class="skill-type">Language</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☕</div>
+      <div class="skill-name">Java</div>
+      <div class="skill-type">Language</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🗣️</div>
+      <div class="skill-name">Communication</div>
+      <div class="skill-type">Soft Skill</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤝</div>
+      <div class="skill-name">Team Work</div>
+      <div class="skill-type">Soft Skill</div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">03 · My journey</p>
+  <h2 class="section-title">Education</h2>
+  <div class="divider"></div>
+  <div class="edu-card">
+    <div class="edu-icon">🎓</div>
+    <div class="edu-details">
+      <h3>B.Tech in Artificial Intelligence and Data Science</h3>
+      <p>Reva University · Bangalore – 560064</p>
+      <p style="margin-top:.3rem;">College: Nagarjuna PU College</p>
+      <span class="edu-badge">2nd Semester · Ongoing</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">04 · What I've built</p>
+  <h2 class="section-title">Projects</h2>
+  <div class="divider"></div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <h3>2D Graphics Editor</h3>
+      <p>A menu-driven 2D graphics editor built in C, enabling users to draw and manipulate shapes through an interactive text-based menu interface.</p>
+      <div class="project-tech">
+        <span class="tag">C</span>
+        <span class="tag purple">Graphics</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Smart Agriculture Monitoring System</h3>
+      <p>A report-based project focused on intelligent monitoring of agricultural conditions to support better farming decisions using data-driven approaches.</p>
+      <div class="project-tech">
+        <span class="tag green">IoT</span>
+        <span class="tag">Research</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <h3>Automated Smart Lighting</h3>
+      <p>An IoT-based smart lighting system with intensity control that automatically adjusts light levels based on environmental inputs and usage patterns.</p>
+      <div class="project-tech">
+        <span class="tag green">IoT</span>
+        <span class="tag purple">Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <p class="section-label">05 · Recognition</p>
+  <h2 class="section-title">Achievements &amp; Certifications</h2>
+  <div class="divider"></div>
+  <div class="ach-list">
+    <div class="ach-card">
+      <div class="ach-icon">🏆</div>
+      <div class="ach-text">
+        <h4>IBM Skilled — Online Course &amp; Certificate</h4>
+        <p>Completed IBM's online skill development program and earned a certificate of completion.</p>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🎨</div>
+      <div class="ach-text">
+        <h4>Instagram Design System — Online Course</h4>
+        <p>Studied and completed the Instagram Design System course covering UI/UX design principles.</p>
+      </div>
+    </div>
+    <div class="ach-card">
+      <div class="ach-icon">🌱</div>
+      <div class="ach-text">
+        <h4>Wadhwani Foundation — Certificate</h4>
+        <p>Received certification from the Wadhwani Foundation recognizing skills and participation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">06 · Say hello</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="divider"></div>
+  <div class="contact-box">
+    <h3>Let's Connect!</h3>
+    <p>I'm open to opportunities, collaborations, and just a good tech conversation.</p>
+    <div class="contact-links">
+      <a href="mailto:pawarkundhan@gmail.com" class="contact-link">
+        <span class="icon">📧</span>
+        pawarkundhan@gmail.com
+      </a>
+      <a href="tel:+918431161396" class="contact-link">
+        <span class="icon">📞</span>
+        +91 84311 61396
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed &amp; built by S Kundhan Rao Pawar · 2025</p>
+</footer>
+
+</body>
+</html>
